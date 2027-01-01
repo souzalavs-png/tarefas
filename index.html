@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tarefas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a1726">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-cheio-512.png">
+<script>
+// Aberto pelo ícone: vai direto pro app. Aberto no navegador: mostra o botão de instalar.
+const APP='https://claude.ai/artifact/W5kv2giM2vM5TG2V2yajeH';
+if(location.search==='?abrir')location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:18px;padding:32px 28px;text-align:center;background:#fff;color:#1a1726;font:500 18px/1.4 system-ui,sans-serif}
+img{width:132px;height:132px}
+h1{font-size:34px;letter-spacing:-.02em;line-height:1.1}
+p{color:#67627a;max-width:30ch}
+button,a{width:min(320px,100%);min-height:58px;border-radius:18px;font:700 18px/1.2 system-ui,sans-serif;display:grid;place-items:center;text-decoration:none}
+button{border:0;background:#1a1726;color:#fff;cursor:pointer}
+a{border:1.5px solid #1a1726;color:#1a1726}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<img src="icone-192.png" alt="">
+<h1>Tarefas</h1>
+<p id="dica">No Chrome, toca nos três pontinhos e em "Adicionar à tela inicial".</p>
+<button id="instalar" hidden>Instalar</button>
+<a href="https://claude.ai/artifact/W5kv2giM2vM5TG2V2yajeH">Abrir o app</a>
+<script>
+let pedido;const b=document.getElementById('instalar'),d=document.getElementById('dica');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e;b.hidden=false;d.textContent='Toca em Instalar e o ícone vai pra tela inicial.'});
+b.onclick=()=>{if(pedido)pedido.prompt()};
+addEventListener('appinstalled',()=>{b.hidden=true;d.textContent='Pronto! O ícone já está na tela inicial.'});
+</script>
+</body>
+</html>
